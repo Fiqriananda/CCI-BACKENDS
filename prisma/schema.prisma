@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model user {
+  id       Int     @id @default(autoincrement())
+  username String? @db.VarChar(100)
+  password String? @db.VarChar(100)
+}
+
+model book { 
+  id Int @id @default(autoincrement())
+  penulis String? @db.VarChar(100)
+  judul String? @db.VarChar(100)
+}
